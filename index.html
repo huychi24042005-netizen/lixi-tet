@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lì Xì May Mắn</title>
+<style>
+body {
+    text-align: center;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #ff0000, #ff9900);
+    color: white;
+}
+
+h1 {
+    margin-top: 30px;
+}
+
+.container {
+    margin-top: 50px;
+}
+
+.envelope {
+    display: inline-block;
+    width: 120px;
+    height: 160px;
+    background: red;
+    margin: 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.3s;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.envelope:hover {
+    transform: scale(1.1);
+}
+
+.envelope::before {
+    content: "🧧";
+    font-size: 60px;
+    position: absolute;
+    top: 40px;
+    left: 30px;
+}
+
+.opened {
+    background: gold !important;
+    color: red;
+    font-size: 22px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.disabled {
+    pointer-events: none;
+    opacity: 0.6;
+}
+</style>
+</head>
+<body>
+
+<h1>🎉 Chọn 1 Bao Lì Xì 🎉</h1>
+
+<div class="container">
+    <div class="envelope" onclick="openEnvelope(this, 100000)"></div>
+    <div class="envelope" onclick="openEnvelope(this, 200000)"></div>
+    <div class="envelope" onclick="openEnvelope(this, 300000)"></div>
+    <div class="envelope" onclick="openEnvelope(this, 400000)"></div>
+    <div class="envelope" onclick="openEnvelope(this, 500000)"></div>
+</div>
+
+<script>
+let opened = false;
+
+function openEnvelope(element, amount) {
+    if (opened) return;
+
+    opened = true;
+
+    element.classList.add("opened");
+    element.innerHTML = amount.toLocaleString() + " VND";
+
+    let envelopes = document.querySelectorAll(".envelope");
+    envelopes.forEach(env => {
+        if (env !== element) {
+            env.classList.add("disabled");
+        }
+    });
+}
+</script>
+
+</body>
+</html>
